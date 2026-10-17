@@ -1,0 +1,14 @@
+# Capturas generadas por la extensión
+*.zip
+whatsapp_*.png
+whatsapp_captures/
+
+# Temporales / sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Paquetes de publicación
+dist/
+*.crx
+*.pem
