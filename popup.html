@@ -49,16 +49,27 @@
             border-radius: 6px;
             background: #e8f5e9;
             color: #2e7d32;
-            font-size: 13px;
+            font-size: 12px;
             display: none;
+            white-space: pre-wrap;
+            word-break: break-all;
         }
         .status.error {
             background: #ffebee;
             color: #c62828;
         }
+        .status.warn {
+            background: #fff8e1;
+            color: #8d6e00;
+        }
         .status.loading {
             background: #fff3e0;
             color: #e65100;
+        }
+        .btn-stop {
+            background: #c62828;
+            color: white;
+            display: none;
         }
         .info {
             font-size: 12px;
@@ -68,21 +79,22 @@
     </style>
 </head>
 <body>
-    <h3>📷 WhatsApp Capture</h3>
-    <p>Captura la conversación activa como imágenes PNG. Solo captura el área del chat, no la lista de contactos.</p>
-    
+    <h3>📷 WhatsApp Capture <small id="version" style="font-weight:normal;color:#667781"></small></h3>
+    <p>Captura la conversación activa como imágenes PNG con fechas, texto de los mensajes y un manifiesto con SHA-256. Solo captura el área del chat. Nunca envía ni borra mensajes.</p>
+
     <button class="btn-capture" id="btnCapture">
         📸 Capturar conversación completa
     </button>
-    
+    <button class="btn-stop" id="btnStop">⏹ Detener</button>
+
     <div class="status" id="status"></div>
     
     <div class="info">
         <strong>Instrucciones:</strong><br>
         1. Abre WhatsApp Web y selecciona la conversación<br>
-        2. Haz clic en "Capturar"<br>
-        3. Espera a que termine (hace scroll automático capturando TODO)<br>
-        4. Se descarga un solo archivo ZIP con todas las capturas
+        2. Deja el mouse fuera del chat y no cambies de pestaña<br>
+        3. Haz clic en "Capturar" y espera (hace scroll solo y descarga las imágenes difuminadas)<br>
+        4. Se descargan el ZIP y su archivo .sha256
     </div>
 
     <script src="popup.js"></script>

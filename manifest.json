@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "WhatsApp Conversation Capture",
-  "version": "1.1.0",
-  "description": "Captura una conversación completa de WhatsApp Web como imágenes PNG recortadas al panel de chat y las entrega en un ZIP",
+  "version": "1.2.3",
+  "description": "Captura una conversación completa de WhatsApp Web como imágenes PNG con fechas absolutas, texto de los mensajes y manifiesto SHA-256, en un ZIP",
   "permissions": ["activeTab", "scripting", "tabs", "downloads"],
   "background": {
     "service_worker": "background.js"

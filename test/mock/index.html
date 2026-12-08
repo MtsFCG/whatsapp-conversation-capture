@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp</title>
+<!-- Página de prueba: imita la ESTRUCTURA del DOM de WhatsApp Web (no es WhatsApp). -->
+<style>
+html, body { margin: 0; height: 100%; font: 14px system-ui, sans-serif; background: #111b21; color: #e9edef; }
+#app { display: flex; height: 100%; }
+#side { width: 400px; background: #111b21; border-right: 1px solid #2a3942; padding: 16px; box-sizing: border-box; }
+#main { flex: 1; display: flex; flex-direction: column; background: #0b141a; min-width: 0; }
+#main header { height: 59px; display: flex; align-items: center; padding: 0 16px; background: #202c33; flex: none; }
+#main header .sub { font-size: 12px; color: #8696a0; }
+.wrap { position: relative; flex: 1; min-height: 0; }
+.list { position: absolute; inset: 0; overflow-y: auto; overflow-anchor: none; }
+.pill { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #182229; color: #e9edef;
+        padding: 5px 12px; border-radius: 8px; font-size: 12.5px; z-index: 5; box-shadow: 0 1px 1px rgba(0,0,0,.4); }
+[role="row"] { padding: 2px 6%; }
+.notice, .divider { text-align: center; margin: 10px 0; }
+.notice { color: #8696a0; font-size: 12.5px; }
+.divider span { background: #182229; padding: 5px 12px; border-radius: 8px; font-size: 12.5px; }
+.msg { display: flex; }
+.msg.out { justify-content: flex-end; }
+.bubble { max-width: 65%; padding: 6px 9px 8px; border-radius: 8px; background: #202c33; position: relative; }
+.out .bubble { background: #005c4b; }
+.meta { font-size: 11px; color: #9fb0b8; margin-left: 10px; float: right; margin-top: 6px; }
+.media { width: 240px; height: 240px; position: relative; cursor: pointer; overflow: hidden; border-radius: 6px; }
+.media img { width: 240px; height: 240px; display: block; }
+.media.blur img { filter: blur(10px); }
+.dl { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,.55);
+      padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+.fwd, .react { position: absolute; left: -40px; width: 28px; height: 28px; border-radius: 50%; background: #2a3942; }
+.fwd { top: 40%; } .react { top: 10%; }
+.in .fwd, .in .react { left: auto; right: -40px; }
+.quote { background: rgba(0,0,0,.2); border-left: 4px solid #06cf9c; padding: 4px 8px; margin-bottom: 4px; border-radius: 4px; font-size: 12.5px; }
+.read-more-button { color: #53bdeb; cursor: pointer; }
+.sticker { width: 120px; height: 120px; display: block; }
+.emoji { width: 18px; height: 18px; vertical-align: -3px; }
+footer { height: 62px; background: #202c33; display: flex; align-items: center; padding: 0 16px; gap: 10px; flex: none; }
+footer [contenteditable] { flex: 1; background: #2a3942; border-radius: 8px; padding: 9px; min-height: 20px; }
+#viewer { position: fixed; inset: 0; background: rgba(0,0,0,.95); z-index: 100; display: none; color: #fff;
+          align-items: center; justify-content: center; font-size: 40px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="side">Chats (página de prueba)</div>
+  <div id="main">
+    <header><div><span dir="auto" title="Hijo Prueba">Hijo Prueba</span><br><span dir="auto" class="sub">en línea</span></div></header>
+    <div class="wrap">
+      <div class="list" tabindex="0"><div role="application" id="rows"></div></div>
+      <div class="pill" id="pill"></div>
+    </div>
+    <footer>
+      <div contenteditable="true" role="textbox" id="compose" aria-label="Escribe un mensaje"></div>
+      <button aria-label="Enviar" id="send">➤</button>
+    </footer>
+  </div>
+</div>
+<div id="viewer">VISOR DE IMAGEN</div>
+<script src="mock.js"></script>
+</body>
+</html>
